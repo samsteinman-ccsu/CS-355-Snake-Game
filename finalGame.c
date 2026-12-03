@@ -63,6 +63,7 @@ int delay = 250000;
 
 
 //Landon - used during dev
+// iterates over linked listed and prints details, used to verify functionaility
 void printSnake(struct snake pSnake) {
     printf("\n----------------Printing Snake----------------\n");
 
@@ -76,6 +77,7 @@ void printSnake(struct snake pSnake) {
     }
 }
 //Landon - used during dev
+// iterates over game array, verifies snake and apple were working before integrating with sams code
 void printArray(int game[30][23]) {
     printf("\n----------------Printing Gamespace----------------\n");
 
@@ -87,6 +89,7 @@ void printArray(int game[30][23]) {
     }
 }
 //Landon - used during dev
+// iterates over apples array, verifies apple generation
 void printApples(int apples[5][2]){
     printf("\n----------------Printing Gamespace----------------\n");
 
@@ -96,12 +99,14 @@ void printApples(int apples[5][2]){
 }
 
 //Landon
+// detects if the newNode created collides with something via the game array
 int detectColision(struct snakeNode *node, int game[30][23]) {
     int item = game[node->x][node->y];
     return item;
 }
 
 //Landon
+//add a new node to the snake
 struct snakeNode enqueueNode(struct snake *pSnake) {
     int x = pSnake->head->x;
     int y = pSnake->head->y;
@@ -139,6 +144,7 @@ struct snakeNode enqueueNode(struct snake *pSnake) {
 }
 
 //Landon
+//removes a node from the snake
 void dequeueNode(struct snake *pSnake, int *x, int *y) {
     struct snakeNode *node = pSnake->head;
 
@@ -156,6 +162,7 @@ void dequeueNode(struct snake *pSnake, int *x, int *y) {
 }
 
 //Landon
+//moves the snake, detections and alters game array
 void moveSnake(struct snake *pSnake, int game[30][23], int apples[5][2], int *alive) {
     struct snakeNode newNode = enqueueNode(pSnake);
 
@@ -196,6 +203,7 @@ void moveSnake(struct snake *pSnake, int game[30][23], int apples[5][2], int *al
 }
 
 //Landon
+// generates a new apple and overwrites the eaten apple
 int generateApple(int x, int y, int game[30][23], int apples[5][2]) {
     int kill = -1;
 
@@ -228,6 +236,7 @@ int generateApple(int x, int y, int game[30][23], int apples[5][2]) {
 }
 
 //Sam
+// main - initializes screen, menu, and calls the actual game
 int main(int argc, char* argv[]) {
 
     int running = 1;
@@ -296,6 +305,7 @@ int main(int argc, char* argv[]) {
     return 0;
 }
 //Sam
+// creates the border and captures the topleft for justifying the snake game
 void draw_border(int toReturn[2]) {
     toReturn[0] = (get_columns() / 2) - 12; // X
     toReturn[1] = (get_rows() / 2) - 10;    // Y
@@ -310,7 +320,8 @@ void draw_border(int toReturn[2]) {
         mvaddch(toReturn[1] + i, toReturn[0] + 32, '#');
     }
 }
-//Landon and Sam - combination of our functions
+//Landon and Sam
+// draws the snake list and apple array to the screen via curses library
 void drawGame(struct snake *pSnake, int apples[5][2], int topLeft[2]) {
     struct snakeNode *node = pSnake->head;
 
@@ -332,6 +343,7 @@ void drawGame(struct snake *pSnake, int apples[5][2], int topLeft[2]) {
 }
 
 //Landon and Sam - combination of our functions
+// initiliazes game variables and starts game loop
 int snake_game() {
     initscr();
     cbreak();
@@ -468,6 +480,7 @@ int snake_game() {
     return 0;
 }
 //Sam
+// generates option menu
 int option_menu() {
     clear();
     int selection;
@@ -498,6 +511,7 @@ int option_menu() {
     return 0;
 }
 //Sam
+// reads the best score file 
 int get_best() {
     FILE *file = fopen("best_score.txt", "r");
 
@@ -516,6 +530,7 @@ int get_best() {
     return score;
 }
 //Sam
+// writes to the best score file
 int push_best(int score) {
     int best = get_best();
 
@@ -540,6 +555,7 @@ int push_best(int score) {
     return 0;
 }
 //Sam
+//gets column size
 int get_columns() {
     struct winsize wbuf;
 
@@ -551,6 +567,7 @@ int get_columns() {
     }
 }
 //Sam
+//gets row size
 int get_rows() {
     struct winsize wbuf;
 
