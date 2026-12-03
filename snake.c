@@ -13,6 +13,7 @@ int get_best();
 int get_options();
 int get_columns();
 int get_rows();
+int delay = 250000;
 
 
 int main(int argc, char* argv[]) {
@@ -23,7 +24,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
     initscr();
-    mvaddstr((get_rows()/2)-5, (get_columns()/2)-5, "SNAKE GAME");
+    mvaddstr((get_rows()/2)-5, (get_columns()/2)-10, "SNAKE GAME (Q TO QUIT)");
     mvprintw((get_rows()/2)-4, (get_columns()/2)-8, "PERSONAL BEST: %d", best_score);
     mvaddstr((get_rows()/2)-1, (get_columns()/2)-7, "(1) START GAME");
     mvaddstr((get_rows()/2), (get_columns()/2)-7, "(2) OPTIONS");
@@ -51,40 +52,27 @@ int main(int argc, char* argv[]) {
 
 void draw_border() {
     for (int i=0; i<24; i++) {
-        mvprintw((get_rows()/2)+10, ((get_columns()/2)-12)+i, "#");
+        mvaddstr((get_rows()/2)+10, ((get_columns()/2)-12)+i, "#");
         mvprintw((get_rows()/2)-10, ((get_columns()/2)-12)+i, "#");
     }
     for (int i=0; i<20; i++) {
-        mvprintw(((get_rows()/2)-10)+i, ((get_columns()/2)-12), "#");
-        mvprintw(((get_rows()/2)-10)+i, ((get_columns()/2)+12), "#");
+        mvaddstr(((get_rows()/2)-10)+i, ((get_columns()/2)-12), "#");
+        mvaddstr(((get_rows()/2)-10)+i, ((get_columns()/2)+12), "#");
     }
     return;
 }
 
-void draw_snake(int length) {
-    for (int i=0; i++; i<length) {
-        if (i==0) {
-            mvprintw(get_rows()/2, get_columns()/2, "O");
-        } else {
-            mvprintw(get_rows()/2, (get_columns()/2)+i, "o");
-        } return;
-    }
-}
-
 int snake_game() {
     clear();
-    int right = 0;
-    int left = 1;
-    int up = 2;
-    int down = 4;
     int alive = 1;
-    int dir = right;
-    int next_dir;
+    char direction;
+    char next_dir;
     draw_border();
     refresh();
     while (alive) {
         draw_snake(3);
         refresh();
+        usleep(delay);
 
         char key = getch();
         switch (key) {
@@ -92,25 +80,27 @@ int snake_game() {
             alive = 0;
             break;
             case 'w':
-            if (dir != down) {
-                next_dir = up;
+            if (direction != 's') {
+                next_dir = 'w';
             } break;
             case 'a':
-            if (dir != right) {
-                next_dir = left;
+            if (direction != 'd') {
+                next_dir = 'a';
             } break;
             case 's':
-            if (dir != up) {
-                next_dir = down;
+            if (direction != 'w') {
+                next_dir = 's';
             } break;
             case 'd':
-            if (dir != left) {
-                next_dir = right;
+            if (direction != 'a') {
+                next_dir = 'd';
             } break;
         }
+        char dir = next_dir;
 
     }
     endwin();
+    return 0;
 }
 
 int option_menu() {
