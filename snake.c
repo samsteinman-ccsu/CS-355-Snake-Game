@@ -18,6 +18,10 @@ int get_rows();
 int main(int argc, char* argv[]) {
     int best_score = get_best();
     int selection;
+    if (get_rows() < 20 || get_columns() < 10) {
+        printf("Please enlarge terminal\n");
+        return 1;
+    }
     initscr();
     mvaddstr((get_rows()/2)-5, (get_columns()/2)-5, "SNAKE GAME");
     mvprintw((get_rows()/2)-4, (get_columns()/2)-8, "PERSONAL BEST: %d", best_score);
@@ -45,9 +49,68 @@ int main(int argc, char* argv[]) {
     return 0;
 }
 
+void draw_border() {
+    for (int i=0; i<24; i++) {
+        mvprintw((get_rows()/2)+10, ((get_columns()/2)-12)+i, "#");
+        mvprintw((get_rows()/2)-10, ((get_columns()/2)-12)+i, "#");
+    }
+    for (int i=0; i<20; i++) {
+        mvprintw(((get_rows()/2)-10)+i, ((get_columns()/2)-12), "#");
+        mvprintw(((get_rows()/2)-10)+i, ((get_columns()/2)+12), "#");
+    }
+    return;
+}
+
+void draw_snake(int length) {
+    for (int i=0; i++; i<length) {
+        if (i==0) {
+            mvprintw(get_rows()/2, get_columns()/2, "O");
+        } else {
+            mvprintw(get_rows()/2, (get_columns()/2)+i, "o");
+        } return;
+    }
+}
+
 int snake_game() {
-    printf("Snake game started!\n");
-    return 0;
+    clear();
+    int right = 0;
+    int left = 1;
+    int up = 2;
+    int down = 4;
+    int alive = 1;
+    int dir = right;
+    int next_dir;
+    draw_border();
+    refresh();
+    while (alive) {
+        draw_snake(3);
+        refresh();
+
+        char key = getch();
+        switch (key) {
+            case 'q':
+            alive = 0;
+            break;
+            case 'w':
+            if (dir != down) {
+                next_dir = up;
+            } break;
+            case 'a':
+            if (dir != right) {
+                next_dir = left;
+            } break;
+            case 's':
+            if (dir != up) {
+                next_dir = down;
+            } break;
+            case 'd':
+            if (dir != left) {
+                next_dir = right;
+            } break;
+        }
+
+    }
+    endwin();
 }
 
 int option_menu() {
